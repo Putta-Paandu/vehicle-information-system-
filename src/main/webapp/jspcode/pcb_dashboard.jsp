@@ -44,21 +44,21 @@
     PreparedStatement ps = null;
     ResultSet rs = null;
     
-    ps = con.prepareStatement("select count(id) from pollution_certificates");
+    ps = con.prepareStatement("select count(*) from pollution_certificates");
 
     rs=ps.executeQuery();
     if(rs.next())
     {
         total = rs.getInt(1);
     }
-    ps = con.prepareStatement("select count(id) from pollution_certificates where status='Approved'");
+    ps = con.prepareStatement("select count(*) from pollution_certificates where status='Approved'");
 
     rs=ps.executeQuery();
     if(rs.next())
     {
         approved = rs.getInt(1);
     }
-    ps = con.prepareStatement("select count(id) from pollution_certificates where status='Pending'");
+    ps = con.prepareStatement("select count(*) from pollution_certificates where status='Pending'");
 
     rs=ps.executeQuery();
     if(rs.next())
