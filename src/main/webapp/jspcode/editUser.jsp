@@ -94,7 +94,7 @@ if(idParam != null){
 /* UPDATE LOGIC */
 if("POST".equalsIgnoreCase(request.getMethod())){
 
-    userId = Integer.parseInt(request.getParameter("user_id"));
+    userId = Integer.parseInt(request.getParameter("id"));
 
     String full_name = request.getParameter("full_name");
     String username = request.getParameter("username");
@@ -107,7 +107,7 @@ if("POST".equalsIgnoreCase(request.getMethod())){
     try{
 
         PreparedStatement ps = con.prepareStatement(
-        "UPDATE users SET full_name=?,username=?,email=?,mobile=?,role=?,address=?,city=? WHERE user_id=?");
+        "UPDATE users SET full_name=?,username=?,email=?,mobile=?,role=?,address=?,city=? WHERE id=?");
 
         ps.setString(1, full_name);
         ps.setString(2, username);
