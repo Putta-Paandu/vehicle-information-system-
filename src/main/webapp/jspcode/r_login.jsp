@@ -13,7 +13,7 @@
 
     <style>
         body {
-            //background-color: #f8f9fa;
+            background-color: #f8f9fa;
             background: url('images/bg_f.jpg');
             background-size: cover;
         }
@@ -28,7 +28,7 @@
         }
 
         .left-side {
-           // background: url('https://images.unsplash.com/photo-1553877522-43269d4ea984') no-repeat center center;
+            background: url('https://images.unsplash.com/photo-1553877522-43269d4ea984') no-repeat center center;
             background-size: cover;
         }
 
