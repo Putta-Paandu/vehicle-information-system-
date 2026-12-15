@@ -101,27 +101,28 @@
                     <img src="images/insurance.png" alt="User Icon">
                 </div>
 
-                <h3 class="text-center mb-4">Insurance Sign In</h3>
-
+                <form method="post" action="usersLoginValidate.jsp">
+                 
                 <!-- Username -->
                 <div class="input-group-custom">
                     <i class="bi bi-person"></i>
-                    <input type="text" required>
+                    <input type="text" name="username" required>
                     <label>Username</label>
                 </div>
 
                 <!-- Password -->
                 <div class="input-group-custom">
                     <i class="bi bi-lock"></i>
-                    <input type="password" id="password" required>
+                    <input type="password" name="password" id="password" required>
                     <label>Password</label>
                     <span class="toggle-password" onclick="togglePassword()">
                         <i class="bi bi-eye" id="eyeIcon"></i>
                     </span>
                 </div>
 
-                <button class="btn btn-primary w-100 mt-3">Login</button>
-
+                <button type="submit" class="btn btn-primary w-100 mt-3">Login</button>
+                </form>
+               </div>
             </div>
         </div>
 
