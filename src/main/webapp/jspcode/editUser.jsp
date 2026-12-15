@@ -191,10 +191,10 @@ class="form-control">
 <div class="col-md-6 mb-3">
 <label>Role</label>
 <select name="role" class="form-control" required>
-<option value="RTO" <%=rs.getString("role").equals("RTO")?"selected":""%>>RTO</option>
-<option value="PCB" <%=rs.getString("role").equals("PCB")?"selected":""%>>PCB</option>
-<option value="TRAFFIC" <%=rs.getString("role").equals("TRAFFIC")?"selected":""%>>TRAFFIC</option>
-<option value="POLICE" <%=rs.getString("role").equals("POLICE")?"selected":""%>>POLICE</option>
+<option value="RTO" <%="RTO".equals(rs.getString("role"))?"selected":""%>>RTO</option>
+<option value="PCB" <%="PCB".equals(rs.getString("role"))?"selected":""%>>PCB</option>
+<option value="TRAFFIC" <%="TRAFFIC".equals(rs.getString("role"))?"selected":""%>>TRAFFIC</option>
+<option value="POLICE" <%="POLICE".equals(rs.getString("role"))?"selected":""%>>POLICE</option>
 </select>
 </div>
 
