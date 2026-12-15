@@ -205,18 +205,30 @@ value="<%=rs.getString("policy_name")%>">
 </td>
 
 <td>
-<input type="text" name="vehicle_type" class="form-control"
-value="<%=rs.getString("vehicle_type")%>">
+<select name="vehicle_type" class="form-control">
+<option <%=rs.getString("vehicle_type").equals("Two Wheeler")?"selected":""%>>Two Wheeler</option>
+<option <%=rs.getString("vehicle_type").equals("Four Wheeler")?"selected":""%>>Four Wheeler</option>
+<option <%=rs.getString("vehicle_type").equals("Commercial Vehicle")?"selected":""%>>Commercial Vehicle</option>
+<option <%=rs.getString("vehicle_type").equals("Electric Vehicle")?"selected":""%>>Electric Vehicle</option>
+</select>
 </td>
 
 <td>
-<input type="text" name="insurance_company" class="form-control"
-value="<%=rs.getString("insurance_company")%>">
+<select name="insurance_company" class="form-control">
+<option <%=rs.getString("insurance_company").equals("SBI")?"selected":""%>>SBI</option>
+<option <%=rs.getString("insurance_company").equals("ICICI Lombard")?"selected":""%>>ICICI Lombard</option>
+<option <%=rs.getString("insurance_company").equals("HDFC ERGO")?"selected":""%>>HDFC ERGO</option>
+<option <%=rs.getString("insurance_company").equals("Bajaj Allianz")?"selected":""%>>Bajaj Allianz</option>
+<option <%=rs.getString("insurance_company").equals("TATA AIG")?"selected":""%>>TATA AIG</option>
+</select>
 </td>
 
 <td>
-<input type="text" name="policy_type" class="form-control"
-value="<%=rs.getString("policy_type")%>">
+<select name="policy_type" class="form-control">
+<option <%=rs.getString("policy_type").equals("Comprehensive")?"selected":""%>>Comprehensive</option>
+<option <%=rs.getString("policy_type").equals("Third Party")?"selected":""%>>Third Party</option>
+<option <%=rs.getString("policy_type").equals("Own Damage")?"selected":""%>>Own Damage</option>
+</select>
 </td>
 
 <td>
