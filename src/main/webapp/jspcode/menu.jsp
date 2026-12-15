@@ -62,7 +62,7 @@
                 <li class="nav-item"><a class="nav-link active" href="index.jsp">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="adminLogin.jsp">Admin Login</a>
 <!--                <li class="nav-item"><a class="nav-link" href="#">Projects</a></li>-->
-                <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.jsp">Contact</a></li>
             </ul>
         </div>
     </div>
@@ -149,7 +149,7 @@
 
 <!-- ? Footer -->
 <footer>
-    © 2026 Digital Vehicle | My Batch
+    ï¿½ 2026 Digital Vehicle | My Batch
 </footer>
 
 <!-- Bootstrap JS -->
