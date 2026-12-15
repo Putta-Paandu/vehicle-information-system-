@@ -131,7 +131,7 @@ if("POST".equalsIgnoreCase(request.getMethod())){
 
 /* FETCH USER DATA */
 PreparedStatement ps = con.prepareStatement(
-"SELECT * FROM users WHERE user_id=?");
+"SELECT * FROM users WHERE id=?");
 ps.setInt(1,userId);
 ResultSet rs = ps.executeQuery();
 
