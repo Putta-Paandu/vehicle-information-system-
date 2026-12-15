@@ -145,7 +145,7 @@ if("POST".equalsIgnoreCase(request.getMethod())){
         }else{
 
             PreparedStatement ps = con.prepareStatement(
-            "INSERT INTO users(full_name,email,mobile,username,password,role,address,city, uid) VALUES(?,?,?,?,?,?,?,?,?)");
+            "INSERT INTO users(full_name,email,mobile,username,password,role,address,city, ) VALUES(?,?,?,?,?,?,?,?)");
 
             ps.setString(1, full_name);
             ps.setString(2, email);
@@ -155,7 +155,7 @@ if("POST".equalsIgnoreCase(request.getMethod())){
             ps.setString(6, role);
             ps.setString(7, address);
             ps.setString(8, city);
-            ps.setString(9, userId);
+            
             
             ps.executeUpdate();
 
