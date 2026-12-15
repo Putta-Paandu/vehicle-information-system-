@@ -5,6 +5,6 @@
 </head><body>
 <div class="container mt-5"><h3>Contact Us</h3>
 <p><b>Digital Vehicle Information System</b></p>
-<p>Email: support@vehicle.com<br>Phone: +91 98765 43210<br>Address: Bengaluru, Karnataka</p>
+<p>Email: support@vehicle.com<br>Phone: +91 91775 60327<br>Address: Bengaluru, Karnataka</p>
 <a href="menu.jsp" class="btn btn-primary">Back to Home</a>
 </div></body></html>

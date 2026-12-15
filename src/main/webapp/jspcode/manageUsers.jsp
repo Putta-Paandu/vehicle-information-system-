@@ -71,7 +71,7 @@ String deleteId = request.getParameter("delete");
 if(deleteId != null){
     try{
         PreparedStatement ps = con.prepareStatement(
-        "DELETE FROM users WHERE user_id=?");
+        "DELETE FROM users WHERE id=?");
         ps.setInt(1,Integer.parseInt(deleteId));
         ps.executeUpdate();
         message="User Deleted Successfully!";
@@ -117,14 +117,14 @@ if(deleteId != null){
 <%
 try{
 
-PreparedStatement ps = con.prepareStatement("SELECT * FROM users ORDER BY user_id ASC");
+PreparedStatement ps = con.prepareStatement("SELECT * FROM users ORDER BY id ASC");
 ResultSet rs = ps.executeQuery();
 
 while(rs.next()){
 %>
 
 <tr>
-<td><%=rs.getInt("user_id")%></td>
+<td><%=rs.getInt("id")%></td>
 <td><%=rs.getString("uid")%></td>
 <td><%=rs.getString("full_name")%></td>
 <td><%=rs.getString("username")%></td>
@@ -133,12 +133,12 @@ while(rs.next()){
 <td><%=rs.getString("city")%></td>
 
 <td>
-<a href="editUser.jsp?id=<%=rs.getInt("user_id")%>" 
+<a href="editUser.jsp?id=<%=rs.getInt("id")%>" 
    class="btn btn-warning btn-sm">
    <i class="fa fa-edit"></i>
 </a>
 
-<a href="manageUsers.jsp?delete=<%=rs.getInt("user_id")%>" 
+<a href="manageUsers.jsp?delete=<%=rs.getInt("id")%>" 
    class="btn btn-danger btn-sm"
    onclick="return confirm('Are you sure?');">
    <i class="fa fa-trash"></i>
