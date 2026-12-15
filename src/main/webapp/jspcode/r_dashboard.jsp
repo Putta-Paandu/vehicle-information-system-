@@ -42,7 +42,7 @@ try{
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <div class="p-4">
-<h4>RTO Admin Dashboard</h4>
+<h4>Vehicle Owner Dashboard</h4>
 
 <div class="row">
 

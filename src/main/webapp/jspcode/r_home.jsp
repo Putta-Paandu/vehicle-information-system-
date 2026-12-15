@@ -101,7 +101,7 @@ body {
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
     <div class="container-fluid">
-        <span class="navbar-brand fw-bold text-primary">RTO Admin Panel</span>
+        <span class="navbar-brand fw-bold text-primary">Vehicle Owner Panel</span>
 
         <div class="dropdown ms-auto">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
@@ -138,7 +138,7 @@ body {
         <i class="fa fa-chevron-down ms-auto"></i>
     </a>
     <div class="submenu" id="licenseSub">
-        
+        <a href="addLicense.jsp" target="contentFrame"><i class="fa fa-plus-circle small-icon me-2"></i>Apply License</a>
         <a href="viewApprovedLicenses.jsp" target="contentFrame"><i class="fa fa-check small-icon me-2"></i>Approved</a>
         <a href="pendingLicense.jsp" target="contentFrame"><i class="fa fa-clock small-icon me-2"></i>Pending</a>
        
@@ -148,7 +148,7 @@ body {
         <i class="fa fa-chevron-down ms-auto"></i>
     </a>
     <div class="submenu" id="renewalSub">
-        
+        <a href="addRenewal.jsp" target="contentFrame"><i class="fa fa-plus-circle small-icon me-2"></i>Apply Renewal</a>
         <a href="viewApprovedRenewalLicenses.jsp" target="contentFrame"><i class="fa fa-check small-icon me-2"></i>Approved</a>
         <a href="pendingRenewalRequest.jsp" target="contentFrame"><i class="fa fa-clock small-icon me-2"></i>Pending</a>
        
