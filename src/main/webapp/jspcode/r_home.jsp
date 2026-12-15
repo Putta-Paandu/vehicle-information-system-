@@ -101,7 +101,7 @@ body {
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
     <div class="container-fluid">
-        <span class="navbar-brand fw-bold text-primary">Vehicle Owner Panel</span>
+        <span class="navbar-brand fw-bold text-primary">RTO Admin Panel</span>
 
         <div class="dropdown ms-auto">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
