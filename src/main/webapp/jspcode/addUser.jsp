@@ -105,7 +105,7 @@ if("POST".equalsIgnoreCase(request.getMethod())){
     int generatedAutoIncrementId = 0;
     
     try{
-        String sql = "SELECT count(user_id) FROM users where role=?";
+        String sql = "SELECT count(*) FROM users where role=?";
         PreparedStatement ps1 = con.prepareStatement(sql);
         ps1.setString(1,role);
         ResultSet rs1 = ps1.executeQuery();
