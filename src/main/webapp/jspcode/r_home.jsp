@@ -120,7 +120,7 @@ body {
 <!-- SIDEBAR -->
 <div class="col-md-2 sidebar">
 
-    <a href="r_dashboard.jsp" target="contentFrame" class="menu-item active">
+    <a href="admin_dashboard.jsp" target="contentFrame" class="menu-item active">
         <i class="fa fa-chart-pie"></i> Dashboard
     </a>
 
@@ -170,7 +170,7 @@ body {
 
 <!-- RIGHT SIDE CONTENT -->
 <div class="col-md-10 p-0">
-    <iframe name="contentFrame" src="r_dashboard.jsp" class="content-frame"></iframe>
+    <iframe name="contentFrame" src="admin_dashboard.jsp" class="content-frame"></iframe>
 </div>
 
 </div>
