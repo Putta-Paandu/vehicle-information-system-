@@ -158,8 +158,12 @@ body {
         <i class="fa fa-key"></i> Change Password
     </a>
     <a href="viewFeedback.jsp" target="contentFrame" class="menu-item">
-        <i class="fa fa-comment"></i> Feedback
-    </a>
+  <i class="fa fa-comment"></i> Feedback
+</a>
+
+<a href="pcb_pollution.jsp" target="contentFrame" class="menu-item">
+  <i class="fa fa-leaf"></i> Pollution - PCB
+</a>
 <!--<div class="submenu" id="feedbackSub" >
         <a href="add_feedback.jsp" target="contentFrame"><i class="fa fa-pencil-alt small-icon"></i> Add Feedback</a>
 </div>-->
