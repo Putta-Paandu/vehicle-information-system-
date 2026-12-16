@@ -88,9 +88,7 @@ body { overflow-x: hidden; }
         <i class="fa fa-chevron-down ms-auto"></i>
     </a>
     <div class="submenu" id="challanSub">
-        <a href="ViewChallanDetails.jsp" target="contentFrame"><i class="fa fa-list-check small-icon me-2"></i>All Challans</a>
-        <a href="ViewPendingChallans.jsp" target="contentFrame"><i class="fa fa-clock small-icon me-2"></i>Pending Challan</a>
-        <a href="viewPaidChallans.jsp" target="contentFrame"><i class="fa fa-check small-icon me-2"></i>Paid / Active Challan</a>
+        <a href="ViewChallanDetails.jsp" target="contentFrame"><i class="fa fa-list-check small-icon me-2"></i>Challan Info</a>
     </div>
     <a href="r_logout.jsp" class="menu-item">
         <i class="fa fa-lock"></i> Logout
