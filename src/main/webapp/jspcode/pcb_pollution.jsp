@@ -21,15 +21,32 @@ if(request.getParameter("reject")!=null){
   st.executeUpdate("UPDATE pollution_requests SET status='Rejected' WHERE id="+id);
   msg = "Pollution Request is Rejected!";
 }
+if(request.getParameter("renew")!=null){
+  int id=Integer.parseInt(request.getParameter("renew"));
+  st.executeUpdate("UPDATE pollution_requests SET status='Approved', certificate_no='PCB"+id+"', expiry_date=DATE_ADD(CURDATE(), INTERVAL 6 MONTH) WHERE id="+id);
+  msg = "Pollution Renewed Successfully! Valid for 6 Months!";
+}
+String filter = request.getParameter("filter");
+if(filter==null) filter="All";
 %>
-<h2>Pollution Control Board - Pollution Requests</h2>
-<% if(!msg.equals("")){ %>
-<script>alert("<%=msg%>");</script>
-<% } %>
+<h2>Pollution Control Board - PCB Info</h2>
+<% if(!msg.equals("")){ %><script>alert("<%=msg%>");</script><% } %>
+
+<div style="margin:15px 0;">
+<a href="pollution_apply.jsp" style="background:#007bff;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">+ Apply Pollution</a>
+<a href="pcb_pollution.jsp?filter=All" style="background:#6c757d;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">All</a>
+<a href="pcb_pollution.jsp?filter=Pending" style="background:orange;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">Pending</a>
+<a href="pcb_pollution.jsp?filter=Approved" style="background:green;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">Approved</a>
+<a href="pcb_pollution.jsp?filter=Rejected" style="background:red;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">Rejected</a>
+</div>
+
+<h3>Showing: <%=filter%> Requests</h3>
 <table border="1" cellpadding="10">
-<tr><th>Vehicle No</th><th>Owner</th><th>Fuel</th><th>Status</th><th>Certificate</th><th>Action</th></tr>
+<tr><th>Vehicle No</th><th>Owner</th><th>Fuel</th><th>Status</th><th>Certificate</th><th>Expiry</th><th>Action</th></tr>
 <%
-ResultSet rs = st.executeQuery("SELECT * FROM pollution_requests");
+String sql = "SELECT * FROM pollution_requests";
+if(!filter.equals("All")) sql += " WHERE status='"+filter+"'";
+ResultSet rs = st.executeQuery(sql);
 while(rs.next()){
 %>
 <tr>
@@ -38,7 +55,14 @@ while(rs.next()){
 <td><%=rs.getString("fuel_type")%></td>
 <td><%=rs.getString("status")%></td>
 <td><%=rs.getString("certificate_no")%></td>
-<td><a href="pcb_pollution.jsp?approve=<%=rs.getInt("id")%>">Approve</a> | <a href="pcb_pollution.jsp?reject=<%=rs.getInt("id")%>">Reject</a></td>
+<td><%=rs.getString("expiry_date")%></td>
+<td>
+<% if(rs.getString("status").equals("Pending")){ %>
+<a href="pcb_pollution.jsp?approve=<%=rs.getInt("id")%>&filter=<%=filter%>">Approve</a> | <a href="pcb_pollution.jsp?reject=<%=rs.getInt("id")%>&filter=<%=filter%>">Reject</a>
+<% } else if(rs.getString("status").equals("Approved")){ %>
+<a href="pcb_pollution.jsp?renew=<%=rs.getInt("id")%>&filter=<%=filter%>" onclick="return confirm('Renew Pollution for 6 Months?')">Renew Pollution</a>
+<% } else { %> - <% } %>
+</td>
 </tr>
 <% } %>
 </table>
