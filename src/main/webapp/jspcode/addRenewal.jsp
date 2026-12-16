@@ -10,11 +10,10 @@ if(request.getParameter("submit")!=null){
   if(owner_id==null) owner_id = (Integer)session.getAttribute("user_id");
 
   try{
-    PreparedStatement ps = con.prepareStatement("INSERT INTO license_renewals(license_number, owner_id, renewal_type, reason) VALUES(?,?,?,?)");
+    PreparedStatement ps = con.prepareStatement("INSERT INTO license_requests(license_number, owner_id, request_type, request_date, status, remarks) VALUES(?, ?, 'Renewal', CURDATE(), 'Pending', ?)");
     ps.setString(1, license_number);
     ps.setInt(2, owner_id);
-    ps.setString(3, renewal_type);
-    ps.setString(4, reason);
+    ps.setString(3, reason);
     ps.executeUpdate();
     msg = "Renewal Request Submitted Successfully! Waiting for Approval.";
   }catch(Exception e){ msg = "Error: "+e; }
