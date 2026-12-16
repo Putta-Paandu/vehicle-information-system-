@@ -1,7 +1,7 @@
 <%@ page import="java.sql.*" %>
 <%
 Class.forName("com.mysql.cj.jdbc.Driver");
-Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/vehicle_information_system", "root", "root");
+Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/digital_vehicle_system", "root", "vamsi123");
 Statement st = con.createStatement();
 
 if(request.getParameter("approve")!=null){
