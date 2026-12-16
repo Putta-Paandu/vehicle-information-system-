@@ -1,6 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="java.sql.*"%>
-
+<%@include file="dbconnection.jsp" %>
 <%
 if(session.getAttribute("username") == null){
 %>
@@ -11,7 +11,6 @@ if(session.getAttribute("username") == null){
     return;
 }
 
-Connection con=null;
 PreparedStatement ps=null;
 ResultSet rs=null;
 
@@ -28,24 +27,27 @@ String expiryDate="";
 String status="Pending";
 
 try{
-    Class.forName("com.mysql.jdbc.Driver");
-    con = DriverManager.getConnection("jdbc:mysql://localhost:3306/studentinnvotive","root","root");
-
-    // Fetch Existing Data
+    // Fetch Existing Data - using id (number) not license_id
     if(request.getParameter("id")!=null){
         licenseId = Integer.parseInt(request.getParameter("id"));
 
-        ps = con.prepareStatement("SELECT * FROM licenses WHERE license_id=?");
+        ps = con.prepareStatement("SELECT * FROM licenses WHERE id=?");
         ps.setInt(1, licenseId);
         rs = ps.executeQuery();
 
         if(rs.next()){
             ownerId = rs.getString("owner_id");
+            if(ownerId==null) ownerId="";
             licenseNumber = rs.getString("license_number");
+            if(licenseNumber==null) licenseNumber="";
             licenseType = rs.getString("license_type");
+            if(licenseType==null) licenseType="";
             issueDate = rs.getString("issue_date");
+            if(issueDate==null) issueDate="";
             expiryDate = rs.getString("expiry_date");
+            if(expiryDate==null) expiryDate="";
             status = rs.getString("status");
+            if(status==null) status="Pending";
         }
     }
 
@@ -54,9 +56,9 @@ try{
         licenseId = Integer.parseInt(request.getParameter("license_id"));
 
         ps = con.prepareStatement(
-        "UPDATE licenses SET owner_id=?, license_number=?, license_type=?, issue_date=?, expiry_date=?, status=? WHERE license_id=?");
+        "UPDATE licenses SET owner_id=?, license_number=?, license_type=?, issue_date=?, expiry_date=?, status=? WHERE id=?");
 
-        ps.setInt(1, Integer.parseInt(request.getParameter("owner_id")));
+        ps.setString(1, request.getParameter("owner_id"));
         ps.setString(2, request.getParameter("license_number"));
         ps.setString(3, request.getParameter("license_type"));
         ps.setString(4, request.getParameter("issue_date"));
@@ -96,13 +98,11 @@ body{
     background:linear-gradient(to right,#eef2f7,#f8fbff);
     font-family:'Segoe UI',sans-serif;
 }
-
 .card{
     border:none;
     border-radius:12px;
     box-shadow:0 8px 25px rgba(0,0,0,0.08);
 }
-
 .card-header{
     background:linear-gradient(45deg,#004080,#0066cc);
     color:white;
@@ -110,12 +110,10 @@ body{
     font-weight:600;
     padding:15px;
 }
-
 .form-control:focus{
     border-color:#0066cc;
     box-shadow:0 0 0 0.2rem rgba(0,102,204,0.25);
 }
-
 .btn-update{
     background:linear-gradient(45deg,#004080,#0066cc);
     border:none;
@@ -124,7 +122,6 @@ body{
     border-radius:25px;
     font-weight:500;
 }
-
 .btn-update:hover{
     background:linear-gradient(45deg,#003366,#0052a3);
 }
@@ -160,7 +157,7 @@ body{
 
 <div class="form-group col-md-6">
 <label>Owner ID</label>
-<input type="number" name="owner_id" class="form-control" 
+<input type="text" name="owner_id" class="form-control" 
        value="<%=ownerId%>" required>
 </div>
 
@@ -172,8 +169,13 @@ body{
 
 <div class="form-group col-md-6">
 <label>License Type</label>
-<input type="text" name="license_type" class="form-control" 
-       value="<%=licenseType%>">
+<select name="license_type" class="form-control">
+<option value="Two Wheeler" <%=licenseType.equals("Two Wheeler")?"selected":""%>>Two Wheeler</option>
+<option value="Four Wheeler" <%=licenseType.equals("Four Wheeler")?"selected":""%>>Four Wheeler</option>
+<option value="LMV" <%=licenseType.equals("LMV")?"selected":""%>>LMV</option>
+<option value="HMV" <%=licenseType.equals("HMV")?"selected":""%>>HMV</option>
+<option value="Commercial" <%=licenseType.equals("Commercial")?"selected":""%>>Commercial</option>
+</select>
 </div>
 
 <div class="form-group col-md-6">
@@ -191,24 +193,10 @@ body{
 <div class="form-group col-md-6">
 <label>Status</label>
 <select name="status" class="form-control">
-
-<option value="Pending" <%=status.equals("Pending")?"selected":""%>>
-Pending
-</option>
-
-<option value="Approved" <%=status.equals("Approved")?"selected":""%>>
-Approved
-</option>
-
-<option value="Rejected" <%=status.equals("Rejected")?"selected":""%>>
-Rejected
-</option>
-
-<option value="Renewal Pending" 
-<%=status.equals("Renewal Pending")?"selected":""%>>
-Renewal Pending
-</option>
-
+<option value="Pending" <%=status.equals("Pending")?"selected":""%>>Pending</option>
+<option value="Approved" <%=status.equals("Approved")?"selected":""%>>Approved</option>
+<option value="Rejected" <%=status.equals("Rejected")?"selected":""%>>Rejected</option>
+<option value="Renewal Pending" <%=status.equals("Renewal Pending")?"selected":""%>>Renewal Pending</option>
 </select>
 </div>
 
