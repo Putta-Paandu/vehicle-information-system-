@@ -1,6 +1,9 @@
 <%@ page import="java.sql.*" %>
-   <%@ include file="db.jsp" %>
 <%
+Class.forName("com.mysql.cj.jdbc.Driver");
+Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/vehicle_information_system", "root", "root");
+Statement st = con.createStatement();
+
 if(request.getParameter("approve")!=null){
   int id=Integer.parseInt(request.getParameter("approve"));
   st.executeUpdate("UPDATE pollution_requests SET status='Approved', certificate_no='PCB"+id+"', expiry_date=DATE_ADD(CURDATE(), INTERVAL 6 MONTH) WHERE id="+id);
@@ -23,10 +26,7 @@ while(rs.next()){
 <td><%=rs.getString("fuel_type")%></td>
 <td><%=rs.getString("status")%></td>
 <td><%=rs.getString("certificate_no")%></td>
-<td>
-<a href="pcb_pollution.jsp?approve=<%=rs.getInt("id")%>">Approve</a> |
-<a href="pcb_pollution.jsp?reject=<%=rs.getInt("id")%>">Reject</a>
-</td>
+<td><a href="pcb_pollution.jsp?approve=<%=rs.getInt("id")%>">Approve</a> | <a href="pcb_pollution.jsp?reject=<%=rs.getInt("id")%>">Reject</a></td>
 </tr>
 <% } %>
 </table>
