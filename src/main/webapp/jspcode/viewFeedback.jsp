@@ -15,11 +15,10 @@ try{
         String deptForm = request.getParameter("department");
         String messageForm = request.getParameter("message");
         int ratingForm = Integer.parseInt(request.getParameter("rating"));
-        ps = con.prepareStatement("INSERT INTO feedback(user_id, department, message, rating, feedback_date) VALUES(?,?,?,?,NOW())");
-        ps.setString(1, username);
-        ps.setString(2, deptForm);
-        ps.setString(3, messageForm);
-        ps.setInt(4, ratingForm);
+        ps = con.prepareStatement("INSERT INTO feedback(department, message, rating, feedback_date) VALUES(?,?,?,NOW())");
+        ps.setString(1, deptForm);
+        ps.setString(2, messageForm);
+        ps.setInt(3, ratingForm);
         ps.executeUpdate();
         msg = "Feedback Submitted Successfully! Thank You!";
     }
@@ -53,9 +52,8 @@ body{ background-color:#f1f4f8; font-family:'Segoe UI',sans-serif; }
     <h4 class="mb-0"><i class="fa-solid fa-comments me-2"></i> Feedback Management</h4>
 </div>
 <% if(!msg.equals("")){ %><script>alert("<%=msg%>");</script><div class="alert alert-success"><%=msg%></div><% } %>
-
 <%
-int total=0, five=0, four=0, avgRating=0;
+int total=0, five=0, four=0;
 try{
  String dept0=null;
  ResultSet r0 = con.createStatement().executeQuery("select role from users where uid ='"+username+"'");
@@ -74,7 +72,6 @@ try{
 <div class="card-box green"><p>4+ Star Feedback</p><h1><%=four%></h1></div>
 <div class="card-box red"><p>Your Department</p><h1 style="font-size:22px;margin-top:15px;">RTO</h1></div>
 </div>
-
 <div class="form-box">
 <h5>Give Feedback</h5>
 <form method="post">
@@ -102,7 +99,6 @@ try{
 </div>
 </form>
 </div>
-
 <div class="card"><div class="card-body p-4">
 <div class="table-responsive">
 <table class="table table-hover align-middle">
@@ -122,7 +118,7 @@ try{
 %>
 <tr>
 <td><%=rs.getInt("feedback_id")%></td>
-<td><%=rs.getString("user_id")%></td>
+<td><%=username%></td>
 <td>
 <%
 String dept1=rs.getString("department");
