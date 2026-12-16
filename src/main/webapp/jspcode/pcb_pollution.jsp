@@ -10,17 +10,22 @@ if(dbHost==null){ dbHost="localhost"; dbPort="3306"; dbUser="root"; dbPass="vams
 String url = "jdbc:mysql://" + dbHost + ":" + dbPort + "/" + dbName;
 Connection con = DriverManager.getConnection(url, dbUser, dbPass);
 Statement st = con.createStatement();
-
+String msg = "";
 if(request.getParameter("approve")!=null){
   int id=Integer.parseInt(request.getParameter("approve"));
   st.executeUpdate("UPDATE pollution_requests SET status='Approved', certificate_no='PCB"+id+"', expiry_date=DATE_ADD(CURDATE(), INTERVAL 6 MONTH) WHERE id="+id);
+  msg = "Your Pollution Request is Approved!";
 }
 if(request.getParameter("reject")!=null){
   int id=Integer.parseInt(request.getParameter("reject"));
   st.executeUpdate("UPDATE pollution_requests SET status='Rejected' WHERE id="+id);
+  msg = "Pollution Request is Rejected!";
 }
 %>
 <h2>Pollution Control Board - Pollution Requests</h2>
+<% if(!msg.equals("")){ %>
+<script>alert("<%=msg%>");</script>
+<% } %>
 <table border="1" cellpadding="10">
 <tr><th>Vehicle No</th><th>Owner</th><th>Fuel</th><th>Status</th><th>Certificate</th><th>Action</th></tr>
 <%
