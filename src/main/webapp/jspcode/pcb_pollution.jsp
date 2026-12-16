@@ -1,5 +1,5 @@
 <%@ page import="java.sql.*" %>
-<%@ include file="db.jsp" %>
+   <%@ include file="db.jsp" %>
 <%
 if(request.getParameter("approve")!=null){
   int id=Integer.parseInt(request.getParameter("approve"));
