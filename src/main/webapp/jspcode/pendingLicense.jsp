@@ -11,7 +11,6 @@ if(session.getAttribute("username") == null){
     return;
 }
 
-//Connection con=null;
 PreparedStatement ps=null;
 ResultSet rs=null;
 
@@ -19,14 +18,11 @@ String message="";
 String alertType="";
 
 try{
-//    Class.forName("com.mysql.jdbc.Driver");
-//    con = DriverManager.getConnection("jdbc:mysql://localhost:3306/studentinnvotive","root","root");
-
     // APPROVE
     if(request.getParameter("approve")!=null){
-        int id=Integer.parseInt(request.getParameter("approve"));
+        String id=request.getParameter("approve");
         ps=con.prepareStatement("UPDATE licenses SET issue_date = CURDATE(), expiry_date = DATE_ADD(CURDATE(), INTERVAL 3 YEAR), status = 'Approved' WHERE license_id=?");
-        ps.setInt(1,id);
+        ps.setString(1,id);
         ps.executeUpdate();
         message="License Approved Successfully.";
         alertType="success";
@@ -34,9 +30,9 @@ try{
 
     // REJECT
     if(request.getParameter("reject")!=null){
-        int id=Integer.parseInt(request.getParameter("reject"));
+        String id=request.getParameter("reject");
         ps=con.prepareStatement("UPDATE licenses SET status='Rejected' WHERE license_id=?");
-        ps.setInt(1,id);
+        ps.setString(1,id);
         ps.executeUpdate();
         message="License Rejected Successfully.";
         alertType="warning";
@@ -63,13 +59,11 @@ body{
     background: linear-gradient(to right,#eef2f7,#f4f7fb);
     font-family: 'Segoe UI', sans-serif;
 }
-
 .main-card{
     border:none;
     border-radius:14px;
     box-shadow:0 10px 30px rgba(0,0,0,0.08);
 }
-
 .card-header{
     background:linear-gradient(45deg,#1f3c88,#0056b3);
     color:white;
@@ -78,13 +72,11 @@ body{
     padding:18px;
     border-radius:14px 14px 0 0;
 }
-
 .table thead{
     background:#1f3c88;
     color:white;
     font-size:14px;
 }
-
 .badge-pending{
     background:#ffc107;
     color:#000;
@@ -93,24 +85,20 @@ body{
     font-size:12px;
     font-weight:600;
 }
-
 .btn-approve{
     background:#28a745;
     color:white;
     border-radius:25px;
     padding:5px 12px;
 }
-
 .btn-reject{
     background:#dc3545;
     color:white;
     border-radius:25px;
     padding:5px 12px;
 }
-
 .btn-approve:hover{ background:#218838; }
 .btn-reject:hover{ background:#c82333; }
-
 .alert{
     border-radius:10px;
 }
@@ -167,7 +155,7 @@ try{
 %>
 
 <tr>
-<td><%=rs.getInt("license_id")%></td>
+<td><%=rs.getString("license_id")%></td>
 <td><%=rs.getString("owner_id")%></td>
 <td><%=rs.getString("license_number")%></td>
 <td><%=rs.getString("license_type")%></td>
@@ -177,13 +165,13 @@ try{
 
 <td>
 
-<a href="pendingLicense.jsp?approve=<%=rs.getInt("license_id")%>" 
+<a href="pendingLicense.jsp?approve=<%=rs.getString("license_id")%>" 
    class="btn btn-approve btn-sm"
    onclick="return confirm('Approve this license?');">
 <i class="fas fa-check-circle"></i>
 </a>
 
-<a href="pendingLicense.jsp?reject=<%=rs.getInt("license_id")%>" 
+<a href="pendingLicense.jsp?reject=<%=rs.getString("license_id")%>" 
    class="btn btn-reject btn-sm"
    onclick="return confirm('Reject this license?');">
 <i class="fas fa-times-circle"></i>
