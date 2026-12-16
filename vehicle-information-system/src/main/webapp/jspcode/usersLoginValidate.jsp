@@ -11,37 +11,47 @@ ResultSet rs = null;
 
 try{
 
-    String query = "SELECT * FROM users WHERE uid=? AND password=?";
+    String query = "SELECT * FROM users WHERE (username=? OR uname=? OR uid=?) AND (password=? OR upass=?)";
     pst = con.prepareStatement(query);
     pst.setString(1, username);
-    pst.setString(2, password);
+    pst.setString(2, username);
+    pst.setString(3, username);
+    pst.setString(4, password);
+    pst.setString(5, password);
 
     rs = pst.executeQuery();
 
     if(rs.next()){
 
         // Create session
-        session.setAttribute("user_id", rs.getInt("user_id"));
-        session.setAttribute("username", rs.getString("uid"));
+        session.setAttribute("user_id", rs.getInt("id"));
+        session.setAttribute("username", rs.getString("username"));
         session.setAttribute("role", rs.getString("role"));
 
-        // Role based redirect
+        // Role based redirect - trim + ignore case
         String role = rs.getString("role");
+        if(role != null) role = role.trim().toUpperCase();
 
-        if(role.equals("RTO")){
+        if("RTO".equals(role)){
             response.sendRedirect("r_home.jsp");
         }
-        else if(role.equals("PCB")){
+        else if("PCB".equals(role)){
             response.sendRedirect("pcb_home.jsp");
         }
-        else if(role.equals("TRAFFIC")){
+        else if("TRAFFIC".equals(role)){
             response.sendRedirect("t_home.jsp");
         }
-        else if(role.equals("POLICE")){
+        else if("POLICE".equals(role)){
             response.sendRedirect("p_home.jsp");
         }
-        else if(role.equals("INSURANCE")){
+        else if("INSURANCE".equals(role)){
             response.sendRedirect("i_home.jsp");
+        }
+        else if("OWNER".equals(role)){
+            response.sendRedirect("owner_home.jsp");
+        }
+        else if("USER".equals(role)){
+            response.sendRedirect("owner_home.jsp");
         }
         else{
             response.sendRedirect("owner_home.jsp");

@@ -18,7 +18,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Vehicle Owner Dashboard</title>
+<title>Pollution Control Board Dashboard</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
@@ -70,7 +70,6 @@ body {
     background: #0d6efd;
 }
 
-
 .sidebar .submenu {
     display: none;
     background: #273549;
@@ -103,11 +102,11 @@ body {
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
     <div class="container-fluid">
-        <span class="navbar-brand fw-bold text-primary">PCB Admin Panel</span>
+        <span class="navbar-brand fw-bold text-primary">Pollution Control Board Panel</span>
 
         <div class="dropdown ms-auto">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                <i class="fa fa-user-circle"></i> <%=session.getAttribute("username")!=null?session.getAttribute("username"):"Owner"%>
+                <i class="fa fa-user-circle"></i> <%=session.getAttribute("username")!=null?session.getAttribute("username"):"Pollution"%>
             </a>
             <ul class="dropdown-menu dropdown-menu-end">
                 <li><a class="dropdown-item text-danger" href="pcb_logout.jsp">Logout</a></li>
@@ -140,9 +139,6 @@ body {
     <a href="viewFeedback.jsp" target="contentFrame" class="menu-item">
         <i class="fa fa-comment"></i> Feedback
     </a>
-<!--<div class="submenu" id="feedbackSub" >
-        <a href="add_feedback.jsp" target="contentFrame"><i class="fa fa-pencil-alt small-icon"></i> Add Feedback</a>
-</div>-->
     <a href="pcb_logout.jsp" class="menu-item">
         <i class="fa fa-lock"></i> Logout
     </a>
