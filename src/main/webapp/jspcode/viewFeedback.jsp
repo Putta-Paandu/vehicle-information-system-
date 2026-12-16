@@ -103,17 +103,17 @@ try{
 <tbody>
 <%
 try{
-    String query="SELECT * FROM feedback ORDER BY feedback_date DESC";
+    String query="SELECT * FROM feedback ORDER BY 1 DESC";
     ps=con.prepareStatement(query);
     rs=ps.executeQuery();
     while(rs.next()){
 %>
 <tr>
-<td><%=rs.getInt("feedback_id")%></td>
+<td><%=rs.getInt(1)%></td>
 <td><%=username%></td>
 <td>
 <%
-String dept1=rs.getString("department");
+String dept1=rs.getString(2);
 String badgeColor="secondary";
 if("RTO".equals(dept1)) badgeColor="primary";
 else if("PCB".equals(dept1)) badgeColor="success";
@@ -123,16 +123,16 @@ else if("POLICE".equals(dept1)) badgeColor="danger";
 %>
 <span class="badge bg-<%=badgeColor%>"><%=dept1%></span>
 </td>
-<td style="max-width:250px;"><%=rs.getString("message")%></td>
+<td style="max-width:250px;"><%=rs.getString(3)%></td>
 <td class="rating">
 <%
-int rating=rs.getInt("rating");
+int rating=rs.getInt(4);
 for(int i=1;i<=5;i++){
     if(i<=rating){ %><i class="fa-solid fa-star"></i><% } else { %><i class="fa-regular fa-star text-muted"></i><% }
 }
 %>
 </td>
-<td><%=rs.getTimestamp("feedback_date")%></td>
+<td><%=rs.getObject(5)%></td>
 </tr>
 <% } }catch(Exception e){ out.println("<tr><td colspan='6' class='text-danger'>Error: "+e.getMessage()+"</td></tr>"); } %>
 </tbody></table>
