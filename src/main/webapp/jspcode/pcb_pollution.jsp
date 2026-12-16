@@ -29,40 +29,62 @@ if(request.getParameter("renew")!=null){
 String filter = request.getParameter("filter");
 if(filter==null) filter="All";
 %>
-<h2>Pollution Control Board - PCB Info</h2>
+<style>
+.pcb-box{font-family:'Segoe UI',Arial;background:#f4f6f9;padding:20px;border-radius:12px}
+.pcb-title{font-size:26px;font-weight:700;color:#1a2a4a;margin:0}
+.pcb-sub{color:#666;margin:5px 0 20px}
+.pcb-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.pcb-tabs a{text-decoration:none;padding:10px 18px;border-radius:25px;font-weight:600;font-size:14px;color:#333;background:white;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.pcb-tabs a.active{background:#1a2a4a;color:white}
+.btn-apply{background:#0d6efd!important;color:white!important}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+table{width:100%;border-collapse:collapse}
+th{background:#1a2a4a;color:white;padding:13px;text-align:left;font-size:14px}
+td{padding:13px;border-bottom:1px solid #eee;font-size:14px}
+tr:hover td{background:#f8f9ff}
+.badge{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;color:white}
+.badge-Pending{background:#ff9800}.badge-Approved{background:#28a745}.badge-Rejected{background:#dc3545}
+.btn{padding:7px 12px;border-radius:6px;text-decoration:none;font-weight:600;font-size:13px;color:white}
+.btn-green{background:#28a745}.btn-red{background:#dc3545}.btn-blue{background:#0d6efd}
+</style>
+<div class="pcb-box">
+<h2 class="pcb-title">🌿 Pollution Control Board - PCB Info</h2>
+<p class="pcb-sub">Manage Pollution Certificates - Apply, Approve, Renew</p>
 <% if(!msg.equals("")){ %><script>alert("<%=msg%>");</script><% } %>
-
-<div style="margin:15px 0;">
-<a href="pollution_apply.jsp" style="background:#007bff;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">+ Apply Pollution</a>
-<a href="pcb_pollution.jsp?filter=All" style="background:#6c757d;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">All</a>
-<a href="pcb_pollution.jsp?filter=Pending" style="background:orange;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">Pending</a>
-<a href="pcb_pollution.jsp?filter=Approved" style="background:green;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">Approved</a>
-<a href="pcb_pollution.jsp?filter=Rejected" style="background:red;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">Rejected</a>
+<div class="pcb-tabs">
+<a href="pollution_apply.jsp" class="btn-apply">+ Apply Pollution</a>
+<a href="pcb_pollution.jsp?filter=All" class="<%=filter.equals("All")?"active":""%>">All Requests</a>
+<a href="pcb_pollution.jsp?filter=Pending" class="<%=filter.equals("Pending")?"active":""%>">⏳ Pending</a>
+<a href="pcb_pollution.jsp?filter=Approved" class="<%=filter.equals("Approved")?"active":""%>">✅ Approved</a>
+<a href="pcb_pollution.jsp?filter=Rejected" class="<%=filter.equals("Rejected")?"active":""%>">❌ Rejected</a>
 </div>
-
-<h3>Showing: <%=filter%> Requests</h3>
-<table border="1" cellpadding="10">
+<div class="card">
+<table>
 <tr><th>Vehicle No</th><th>Owner</th><th>Fuel</th><th>Status</th><th>Certificate</th><th>Expiry</th><th>Action</th></tr>
 <%
 String sql = "SELECT * FROM pollution_requests";
 if(!filter.equals("All")) sql += " WHERE status='"+filter+"'";
 ResultSet rs = st.executeQuery(sql);
 while(rs.next()){
+String s = rs.getString("status");
 %>
 <tr>
-<td><%=rs.getString("vehicle_number")%></td>
+<td><b><%=rs.getString("vehicle_number")%></b></td>
 <td><%=rs.getString("owner_name")%></td>
 <td><%=rs.getString("fuel_type")%></td>
-<td><%=rs.getString("status")%></td>
+<td><span class="badge badge-<%=s%>"><%=s%></span></td>
 <td><%=rs.getString("certificate_no")%></td>
 <td><%=rs.getString("expiry_date")%></td>
 <td>
-<% if(rs.getString("status").equals("Pending")){ %>
-<a href="pcb_pollution.jsp?approve=<%=rs.getInt("id")%>&filter=<%=filter%>">Approve</a> | <a href="pcb_pollution.jsp?reject=<%=rs.getInt("id")%>&filter=<%=filter%>">Reject</a>
-<% } else if(rs.getString("status").equals("Approved")){ %>
-<a href="pcb_pollution.jsp?renew=<%=rs.getInt("id")%>&filter=<%=filter%>" onclick="return confirm('Renew Pollution for 6 Months?')">Renew Pollution</a>
+<% if(s.equals("Pending")){ %>
+<a class="btn btn-green" href="pcb_pollution.jsp?approve=<%=rs.getInt("id")%>&filter=<%=filter%>">Approve</a>
+<a class="btn btn-red" href="pcb_pollution.jsp?reject=<%=rs.getInt("id")%>&filter=<%=filter%>">Reject</a>
+<% } else if(s.equals("Approved")){ %>
+<a class="btn btn-blue" href="pcb_pollution.jsp?renew=<%=rs.getInt("id")%>&filter=<%=filter%>" onclick="return confirm('Renew Pollution for 6 Months?')">🔄 Renew</a>
 <% } else { %> - <% } %>
 </td>
 </tr>
 <% } %>
 </table>
+</div>
+</div>
