@@ -55,14 +55,11 @@ body{ background-color:#f1f4f8; font-family:'Segoe UI',sans-serif; }
 <%
 int total=0, five=0, four=0;
 try{
- String dept0=null;
- ResultSet r0 = con.createStatement().executeQuery("select role from users where uid ='"+username+"'");
- if(r0.next()) dept0=r0.getString(1);
- ResultSet cr = con.createStatement().executeQuery("SELECT COUNT(*) FROM feedback WHERE department='"+dept0+"'");
+ ResultSet cr = con.createStatement().executeQuery("SELECT COUNT(*) FROM feedback");
  if(cr.next()) total=cr.getInt(1);
- ResultSet cr2 = con.createStatement().executeQuery("SELECT COUNT(*) FROM feedback WHERE department='"+dept0+"' AND rating=5");
+ ResultSet cr2 = con.createStatement().executeQuery("SELECT COUNT(*) FROM feedback WHERE rating=5");
  if(cr2.next()) five=cr2.getInt(1);
- ResultSet cr3 = con.createStatement().executeQuery("SELECT COUNT(*) FROM feedback WHERE department='"+dept0+"' AND rating>=4");
+ ResultSet cr3 = con.createStatement().executeQuery("SELECT COUNT(*) FROM feedback WHERE rating>=4");
  if(cr3.next()) four=cr3.getInt(1);
 }catch(Exception e){}
 %>
@@ -106,12 +103,7 @@ try{
 <tbody>
 <%
 try{
-    String dept = null;
-    String sql = "select role from users where uid ='"+username+"'";
-    ps1 = con.prepareStatement(sql);
-    rs = ps1.executeQuery();
-    if(rs.next()) dept = rs.getString(1);
-    String query="SELECT * FROM feedback WHERE department='"+dept+"' ORDER BY feedback_date DESC";
+    String query="SELECT * FROM feedback ORDER BY feedback_date DESC";
     ps=con.prepareStatement(query);
     rs=ps.executeQuery();
     while(rs.next()){
