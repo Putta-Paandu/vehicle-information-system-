@@ -53,6 +53,7 @@ body{ background:#f4f6f9; font-family:'Segoe UI',sans-serif; }
 .pcb-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .pcb-tabs a{text-decoration:none;padding:10px 18px;border-radius:25px;font-weight:600;font-size:14px;color:#333;background:white;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .pcb-tabs a.active{background:#1a2a4a;color:white}
+.btn-apply{background:#0d6efd!important;color:white!important}
 </style>
 </head>
 <body>
@@ -66,6 +67,7 @@ body{ background:#f4f6f9; font-family:'Segoe UI',sans-serif; }
 <div class="card-box red"><p>Rejected Licences</p><h1><%=rejected%></h1></div>
 </div>
 <div class="pcb-tabs">
+<a href="addLicense.jsp" class="btn-apply">+ Add Licence</a>
 <a href="viewApprovedLicenses.jsp?filter=All" class="<%=filter.equals("All")?"active":""%>">All Licences</a>
 <a href="viewApprovedLicenses.jsp?filter=Pending" class="<%=filter.equals("Pending")?"active":""%>">Pending</a>
 <a href="viewApprovedLicenses.jsp?filter=Approved" class="<%=filter.equals("Approved")?"active":""%>">Approved</a>
