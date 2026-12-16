@@ -10,7 +10,7 @@ String dbUser = System.getenv("MYSQLUSER");
 if(dbUser == null) dbUser = "root";
 String dbPassword = System.getenv("MYSQLPASSWORD");
 if(dbPassword == null) dbPassword = "vamsi123";
-String dbURL = "jdbc:mysql://" + dbHost + ":" + dbPort + "/" + dbName;
+String dbURL = "jdbc:mysql://" + dbHost + ":" + dbPort + "/" + dbName + "?useSSL=false&allowPublicKeyRetrieval=true&autoReconnect=true&connectTimeout=10000&socketTimeout=30000&serverTimezone=UTC";
 Connection con = null;
 try {
     Class.forName("com.mysql.cj.jdbc.Driver");
