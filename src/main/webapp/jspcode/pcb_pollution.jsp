@@ -48,15 +48,15 @@ tr:hover td{background:#f8f9ff}
 .btn-green{background:#28a745}.btn-red{background:#dc3545}.btn-blue{background:#0d6efd}
 </style>
 <div class="pcb-box">
-<h2 class="pcb-title">🌿 Pollution Control Board - PCB Info</h2>
+<h2 class="pcb-title"> Pollution Control Board - PCB Info</h2>
 <p class="pcb-sub">Manage Pollution Certificates - Apply, Approve, Renew</p>
 <% if(!msg.equals("")){ %><script>alert("<%=msg%>");</script><% } %>
 <div class="pcb-tabs">
 <a href="pollution_apply.jsp" class="btn-apply">+ Apply Pollution</a>
 <a href="pcb_pollution.jsp?filter=All" class="<%=filter.equals("All")?"active":""%>">All Requests</a>
-<a href="pcb_pollution.jsp?filter=Pending" class="<%=filter.equals("Pending")?"active":""%>">⏳ Pending</a>
-<a href="pcb_pollution.jsp?filter=Approved" class="<%=filter.equals("Approved")?"active":""%>">✅ Approved</a>
-<a href="pcb_pollution.jsp?filter=Rejected" class="<%=filter.equals("Rejected")?"active":""%>">❌ Rejected</a>
+<a href="pcb_pollution.jsp?filter=Pending" class="<%=filter.equals("Pending")?"active":""%>"> Pending</a>
+<a href="pcb_pollution.jsp?filter=Approved" class="<%=filter.equals("Approved")?"active":""%>">Approved</a>
+<a href="pcb_pollution.jsp?filter=Rejected" class="<%=filter.equals("Rejected")?"active":""%>"> Rejected</a>
 </div>
 <div class="card">
 <table>
