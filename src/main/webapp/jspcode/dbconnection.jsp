@@ -1,5 +1,10 @@
 <%@ page import="java.sql.*" %>
 <%
+// FIX: Admin Panel uses "admin" session, RTO pages use "username" session
+// If username is null but admin is there, copy admin to username - fixes white screen for ALL modules!
+if(session.getAttribute("username")==null && session.getAttribute("admin")!=null){
+    session.setAttribute("username", session.getAttribute("admin").toString());
+}
 String dbHost = System.getenv("MYSQLHOST");
 if(dbHost == null) dbHost = "localhost";
 String dbPort = System.getenv("MYSQLPORT");
