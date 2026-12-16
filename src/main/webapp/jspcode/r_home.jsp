@@ -63,9 +63,7 @@ body { overflow-x: hidden; }
         <i class="fa fa-chevron-down ms-auto"></i>
     </a>
     <div class="submenu" id="licenseSub">
-        <a href="addLicense.jsp" target="contentFrame"><i class="fa fa-plus-circle small-icon me-2"></i>Apply License</a>
-        <a href="viewApprovedLicenses.jsp" target="contentFrame"><i class="fa fa-check small-icon me-2"></i>Approved</a>
-        <a href="pendingLicense.jsp" target="contentFrame"><i class="fa fa-clock small-icon me-2"></i>Pending</a>
+        <a href="viewApprovedLicenses.jsp" target="contentFrame"><i class="fa fa-list-check small-icon me-2"></i>License Info</a>
     </div>
     <a data-bs-toggle="collapse" href="#renewalMenu" class="menu-item" onclick="toggleMenu(this,'renewalSub')">
         <i class="fa fa-leaf"></i>Renewal License
