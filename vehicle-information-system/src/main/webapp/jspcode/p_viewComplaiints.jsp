@@ -103,7 +103,7 @@ Vehicle Complaint Records
 <%
 
 ps=con.prepareStatement(
-"SELECT * FROM vehicle_complaints ORDER BY complaint_date DESC");
+"SELECT * FROM vehicle_complaints ORDER BY id DESC");
 
 rs=ps.executeQuery();
 
@@ -115,21 +115,21 @@ String status=rs.getString("status");
 
 <tr>
 
-<td><%=rs.getInt("complaint_id")%></td>
+<td><%=rs.getInt("id")%></td>
 
-<td><%=rs.getString("vehicle_number")%></td>
+<td><%=rs.getString("vehicle_no")%></td>
 
-<td><%=rs.getString("complaint_type")%></td>
+<td><%="-"%></td>
 
-<td><%=rs.getString("description")%></td>
+<td><%=rs.getString("message")%></td>
 
-<td><%=rs.getString("location")%></td>
+<td><%="-"%></td>
 
-<td><%=rs.getString("officer_name")%></td>
+<td><%="-"%></td>
 
-<td><%=rs.getString("police_station")%></td>
+<td><%="-"%></td>
 
-<td><%=rs.getString("complaint_date")%></td>
+<td><%="-"%></td>
 
 <td>
 
