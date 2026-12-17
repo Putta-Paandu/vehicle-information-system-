@@ -6,7 +6,7 @@ String dbPort = System.getenv("MYSQLPORT");
 String dbUser = System.getenv("MYSQLUSER");
 String dbPass = System.getenv("MYSQLPASSWORD");
 String dbName = System.getenv("MYSQLDATABASE");
-if(dbHost==null){ dbHost="localhost"; dbPort="3306"; dbUser="root"; dbPass="vamsi123"; dbName="digital_vehicle_system"; }
+if(dbHost==null){ dbHost="localhost"; dbPort="3306"; dbUser="root"; dbPass="vamsi123"; dbName="railway"; }
 String url = "jdbc:mysql://" + dbHost + ":" + dbPort + "/" + dbName;
 Connection con = DriverManager.getConnection(url, dbUser, dbPass);
 String msg = "";
