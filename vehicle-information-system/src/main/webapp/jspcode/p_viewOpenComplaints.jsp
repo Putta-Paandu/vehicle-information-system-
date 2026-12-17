@@ -3,7 +3,7 @@
 <%@include file="dbconnection.jsp" %>
 
 <%
-String username = session.getAttribute("username").toString();
+String username = (session.getAttribute("username")==null?"":session.getAttribute("username").toString());
 
 PreparedStatement ps=null;
 ResultSet rs=null;
