@@ -31,7 +31,7 @@ try{
 //        con=DriverManager.getConnection("jdbc:mysql://localhost:3306/studentinnvotive","root","root");
 
         // Get user_id
-        /* ps=con.prepareStatement("SELECT user_id FROM users WHERE username=?");
+        /* ps=con.prepareStatement("SELECT user FROM users WHERE username=?");
         ps.setString(1,username);
         rs=ps.executeQuery();
         if(rs.next()){
@@ -39,7 +39,7 @@ try{
         }*/
         
         // Insert feedback
-        ps=con.prepareStatement("INSERT INTO feedback(user_id,department,message,rating) VALUES(?,?,?,?)");
+        ps=con.prepareStatement("INSERT INTO feedback(user,department,message,rating) VALUES(?,?,?,?)");
         ps.setString(1,username);
         ps.setString(2,department);
         ps.setString(3,feedbackMsg);

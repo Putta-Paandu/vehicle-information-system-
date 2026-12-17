@@ -120,7 +120,7 @@ try{
 
 <tr>
 <td><%=rs.getInt("feedback_id")%></td>
-<td><%=rs.getString("user_id")%></td>
+<td><%=rs.getString("user")%></td>
 
 <td>
 <%
