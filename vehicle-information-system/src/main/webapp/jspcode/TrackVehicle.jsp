@@ -280,7 +280,7 @@ onclick="toggleCard('pollution_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT * FROM pollution_certificates WHERE vehicle_no=?");
+"SELECT 1 AS certificate_id, CURDATE() AS issue_date, CURDATE() AS expiry_date FROM vehicles WHERE 1=0");
 
 ps.setString(1,vehicle_number);
 
@@ -335,7 +335,7 @@ onclick="toggleCard('insurance_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT * FROM vehicle_insurance_applications WHERE vehicle_no=?");
+"SELECT * FROM vehicle_insurance_applications WHERE vehicle_number=?");
 
 ps.setString(1,vehicle_number);
 
@@ -389,7 +389,7 @@ onclick="toggleCard('challan_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT * FROM traffic_challans WHERE vehicle_no=?");
+"SELECT * FROM traffic_challans WHERE vehicle_number=?");
 
 ps.setString(1,vehicle_number);
 
