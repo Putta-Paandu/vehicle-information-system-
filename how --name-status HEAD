@@ -1,8 +1,0 @@
-[33mcommit 8bd3ffd14cc7cf76ad546f892a8008f0517f804c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
-Author: Paandu <puttapaandu@gmail.com>
-Date:   Thu Dec 17 10:01:31 2026 +0530
-
-    fix editUser white page
-
-src/main/webapp/jspcode/_addLicense.jsp
-vehicle-information-system/src/main/webapp/jspcode/editUser.jsp
