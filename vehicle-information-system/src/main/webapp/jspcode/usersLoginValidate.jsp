@@ -18,7 +18,7 @@ if(rs.next()){
   session.setAttribute("role", role);
 
   if(role.equals("PCB") || role.equals("POLLUTION")){
-    response.sendRedirect("pcb_home.jsp");
+    response.sendRedirect("pcbhome.jsp");
   } else if(role.equals("RTO")){
     response.sendRedirect("rto_home.jsp");
   } else {

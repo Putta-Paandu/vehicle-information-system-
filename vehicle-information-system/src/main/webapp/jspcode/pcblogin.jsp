@@ -1,0 +1,14 @@
+<html><head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-primary d-flex justify-content-center align-items-center" style="height:100vh">
+<div class="card p-4" style="width:350px">
+<h3 class="text-center"> Pollution Board Login</h3>
+<form action="usersLoginValidate.jsp" method="post">
+<input type="hidden" name="role" value="PCB">
+<input class="form-control mb-2" name="username" placeholder="Username" value="pollution" required>
+<input class="form-control mb-2" type="password" name="password" placeholder="Password" required>
+<button class="btn btn-primary w-100">Login</button>
+</form>
+</div>
+</body></html>
