@@ -146,7 +146,7 @@ body {
 
 <!-- RIGHT SIDE CONTENT -->
 <div class="col-md-10 p-0">
-    <iframe name="contentFrame" src="pcb_dashboard.jsp" class="content-frame"></iframe>
+    <iframe name="contentFrame" src="pcb_only.jsp" class="content-frame"></iframe>
 </div>
 
 </div>
