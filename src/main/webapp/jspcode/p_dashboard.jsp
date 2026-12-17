@@ -3,18 +3,18 @@
 <%@include file="dbconnection.jsp" %>
 <%
     int total =0, open = 0, closed = 0;
-    String username = session.getAttribute("username").toString();
+    Object u = session.getAttribute("username"); String username = (u==null?"":u.toString());
     ResultSet rs = null;
     
     PreparedStatement ps = null;
-    String sql = "Select count(complaint_id) from vehicle_complaints";
+    String sql = "Select count(*) from vehicle_complaints";
     ps = con.prepareStatement(sql);
     rs = ps.executeQuery();
     if(rs.next())
     {
         total = rs.getInt(1);
     }
-    String sql1 = "Select count(complaint_id) from vehicle_complaints where status='Open'";
+    String sql1 = "Select count(*) from vehicle_complaints where status='Open'";
     ps = con.prepareStatement(sql1);
     rs = ps.executeQuery();
     if(rs.next())
@@ -22,7 +22,7 @@
         open = rs.getInt(1);
     }
     
-    String sql2 = "Select count(complaint_id) from vehicle_complaints where status='Closed'";
+    String sql2 = "Select count(*) from vehicle_complaints where status='Closed'";
     ps = con.prepareStatement(sql2);
     rs = ps.executeQuery();
     if(rs.next())
