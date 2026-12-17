@@ -280,7 +280,7 @@ onclick="toggleCard('pollution_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT 1 AS certificate_id, CURDATE() AS issue_date, CURDATE() AS expiry_date FROM vehicles WHERE 1=0");
+"SELECT 1 AS certificate_id, CURDATE() AS issue_date, CURDATE() AS expiry_date FROM vehicles WHERE vehicle_no=? AND 1=0");
 
 ps.setString(1,vehicle_number);
 
