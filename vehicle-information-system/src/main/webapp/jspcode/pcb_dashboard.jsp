@@ -1,174 +1,51 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"%>
-<%@ page import="java.sql.*, java.time.*" %>
-<%@ include file="dbconnection.jsp" %>
-<!DOCTYPE html>
-<html>
-<head>
-<title>Owner Dashboard</title>
-
+<%@ page import="java.sql.*" %>
+<%
+// ONLY POLLUTION DATA
+int total=0, approved=0, pending=0, rejected=0, feedback=0;
+try{
+ Class.forName("com.mysql.cj.jdbc.Driver");
+ Connection con = DriverManager.getConnection("jdbc:mysql://"+System.getenv("DB_HOST")+":"+System.getenv("DB_PORT")+"/"+System.getenv("DB_NAME"), System.getenv("DB_USER"), System.getenv("DB_PASS"));
+ Statement st = con.createStatement();
+ ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM pcrequests");
+ if(rs.next()) total=rs.getInt(1);
+ rs = st.executeQuery("SELECT COUNT(*) FROM pcrequests WHERE status='Approved'");
+ if(rs.next()) approved=rs.getInt(1);
+ rs = st.executeQuery("SELECT COUNT(*) FROM pcrequests WHERE status='Pending'");
+ if(rs.next()) pending=rs.getInt(1);
+ rs = st.executeQuery("SELECT COUNT(*) FROM pcrequests WHERE status='Rejected'");
+ if(rs.next()) rejected=rs.getInt(1);
+ rs = st.executeQuery("SELECT COUNT(*) FROM feedback");
+ if(rs.next()) feedback=rs.getInt(1);
+ con.close();
+}catch(Exception e){}
+%>
+<html><head>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<style>
-.dashboard-card {
-    border-radius: 12px;
-    color: white;
-    transition: 0.3s;
-}
-.dashboard-card:hover {
-    transform: translateY(-5px);
-}
-
-.bg-blue { background: linear-gradient(45deg,#007bff,#00c6ff); }
-.bg-green { background: linear-gradient(45deg,#28a745,#85e085); }
-.bg-orange { background: linear-gradient(45deg,#ff9800,#ffc107); }
-.bg-red { background: linear-gradient(45deg,#dc3545,#ff6b6b); }
-.bg-purple { background: linear-gradient(45deg,#6f42c1,#a084e8); }
-.bg-darkblue { background: linear-gradient(45deg,#343a40,#6c757d); }
-
-.icon-box {
-    font-size: 26px;
-}
-
-.chart-box {
-    height: 300px;
-}
-</style>
-
+<style>body{background:#0a2a6b;color:white} .box{background:white;color:black;border-radius:15px;padding:20px} .stat{background:#e8f0ff;border-radius:10px;padding:15px;text-align:center}</style>
 </head>
 <body>
-<%
-    int total=0,approved=0,pending=0;
-    
-    PreparedStatement ps = null;
-    ResultSet rs = null;
-    
-    ps = con.prepareStatement("select count(id) from pollution_certificates");
+<div class="container mt-3">
+<h2> Pollution Control Board - Dashboard</h2>
+<p>Only Pollution Details | Year Wise Dashboard</p>
 
-    rs=ps.executeQuery();
-    if(rs.next())
-    {
-        total = rs.getInt(1);
-    }
-    ps = con.prepareStatement("select count(id) from pollution_certificates where status='Approved'");
-
-    rs=ps.executeQuery();
-    if(rs.next())
-    {
-        approved = rs.getInt(1);
-    }
-    ps = con.prepareStatement("select count(id) from pollution_certificates where status='Pending'");
-
-    rs=ps.executeQuery();
-    if(rs.next())
-    {
-        pending = rs.getInt(1);
-    }
-
-%>
-<div class="container-fluid p-4">
-<h4 class="mb-4">PCB Admin Dashboard</h4>
-
-<!-- ================= SUMMARY CARDS ================= -->
-
-<div class="row g-4">
-
-    <div class="col-md-4 col-sm-6">
-        <div class="card dashboard-card bg-blue shadow">
-            <div class="card-body d-flex justify-content-between">
-                <div>
-                    <h6>Total Requests</h6>
-                    <h3><%=total%></h3>
-                </div>
-                <div class="icon-box">
-                    <i class="fa fa-file-invoice-dollar"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-4 col-sm-6">
-        <div class="card dashboard-card bg-green shadow">
-            <div class="card-body d-flex justify-content-between">
-                <div>
-                    <h6>Approved Requests</h6>
-                    <h3><%=approved%></h3>
-                </div>
-                <div class="icon-box">
-                    <i class="fa fa-check-circle"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-4 col-sm-6">
-        <div class="card dashboard-card bg-orange shadow">
-            <div class="card-body d-flex justify-content-between">
-                <div>
-                    <h6>Pending Requests</h6>
-                    <h3><%=pending%></h3>
-                </div>
-                <div class="icon-box">
-                    <i class="fa fa-clock"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    
-<!-- ================= DOUGHNUT CHARTS ================= -->
-
-<div class="row mt-5">
-
-    <div >
-        <div class="card shadow p-3">
-            <h6 class="text-center">Requests Status Overview</h6>
-            <div class="chart-box">
-                <canvas id="pcbrequests"></canvas>
-            </div>
-        </div>
-    </div>
-
-    
-
+<div class="row">
+<div class="col-md-3"><div class="stat"><h6>Total PC Requests</h6><h2><%=total%></h2></div></div>
+<div class="col-md-3"><div class="stat"><h6> Approved</h6><h2><%=approved%></h2></div></div>
+<div class="col-md-3"><div class="stat"><h6> Pending</h6><h2><%=pending%></h2></div></div>
+<div class="col-md-3"><div class="stat"><h6> Rejected</h6><h2><%=rejected%></h2></div></div>
 </div>
 
+<div class="box mt-4">
+<h5>Pollution Services - Only</h5>
+<a href="viewPCRequests.jsp" class="btn btn-primary m-1">View PC Requests (<%=total%>)</a>
+<a href="approvedPCDetails.jsp" class="btn btn-success m-1">Approved PC Details (<%=approved%>)</a>
+<a href="viewFeedback.jsp" class="btn btn-warning m-1">Feedback (<%=feedback%>)</a>
 </div>
 
-<script>
-/* Challan Chart */
-new Chart(document.getElementById("pcbrequests"), {
-    type: 'doughnut',
-    data: {
-        labels: ['Approved', 'Pending'],
-        datasets: [{
-            data: [<%=approved%>,<%=pending%>],
-            backgroundColor: ['#28a745','#ffc107']
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false
-    }
-});
-
-/* Complaint Chart */
-new Chart(document.getElementById("complaintChart"), {
-    type: 'doughnut',
-    data: {
-        labels: ['Closed', 'Pending'],
-        datasets: [{
-            data: [6, 4],
-            backgroundColor: ['#007bff','#dc3545']
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false
-    }
-});
-</script>
-
-</body>
-</html>
+<div class="box mt-3">
+<h5>Consent Management</h5>
+<p>Approved: <%=approved%> | Pending: <%=pending%> | Rejected: <%=rejected%></p>
+<div class="progress"><div class="progress-bar" style="width:70%">Approved</div></div>
+</div>
+</div>
+</body></html>
