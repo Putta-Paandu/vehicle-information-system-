@@ -164,7 +164,7 @@ onclick="toggleCard('vehicle_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT * FROM vehicles WHERE vehicle_no=?");
+"SELECT * FROM vehicles WHERE vehicle_number=?");
 
 ps.setString(1,vehicle_number);
 
@@ -175,7 +175,7 @@ if(rs.next()){
 
 <tr>
 
-<td><%=rs.getString("vehicle_no")%></td>
+<td><%=rs.getString("vehicle_number")%></td>
 <td><%=rs.getString("vehicle_type")%></td>
 <td><%=rs.getString("model")%></td>
 <td><%=rs.getString("registration_date")%></td>
@@ -224,7 +224,7 @@ onclick="toggleCard('owner_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT u.* FROM vehicles v JOIN users u ON v.owner_id=u.uid WHERE v.vehicle_no=?");
+"SELECT u.* FROM vehicles v JOIN users u ON v.owner_id=u.uid WHERE v.vehicle_number=?");
 
 ps.setString(1,vehicle_number);
 
@@ -279,7 +279,7 @@ onclick="toggleCard('pollution_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT 1 AS certificate_id, CURDATE() AS issue_date, CURDATE() AS expiry_date FROM vehicles WHERE vehicle_no=? AND 1=0");
+"SELECT 1 AS certificate_id, CURDATE() AS issue_date, CURDATE() AS expiry_date FROM vehicles WHERE vehicle_number=? AND 1=0");
 
 ps.setString(1,vehicle_number);
 
@@ -444,7 +444,7 @@ onclick="toggleCard('complaint_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT * FROM vehicle_complaints WHERE vehicle_no=?");
+"SELECT * FROM vehicle_complaints WHERE vehicle_number=?");
 
 ps.setString(1,vehicle_number);
 
