@@ -61,8 +61,7 @@ align-items:center;
 font-weight:bold;
 }
 
-.card-content{
-display:none;
+ .card-content{ display:block;
 padding:15px;
 }
 
