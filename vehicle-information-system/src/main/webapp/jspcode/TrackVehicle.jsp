@@ -165,7 +165,7 @@ onclick="toggleCard('vehicle_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT * FROM vehicles WHERE vehicle_number=?");
+"SELECT * FROM vehicles WHERE vehicle_no=?");
 
 ps.setString(1,vehicle_number);
 
@@ -176,7 +176,7 @@ if(rs.next()){
 
 <tr>
 
-<td><%=rs.getString("vehicle_number")%></td>
+<td><%=rs.getString("vehicle_no")%></td>
 <td><%=rs.getString("vehicle_type")%></td>
 <td><%=rs.getString("model")%></td>
 <td><%=rs.getString("registration_date")%></td>
@@ -225,7 +225,7 @@ onclick="toggleCard('owner_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT u.* FROM vehicles v JOIN users u ON v.owner_id=u.uid WHERE v.vehicle_number=?");
+"SELECT u.* FROM vehicles v JOIN users u ON v.owner_id=u.uid WHERE v.vehicle_no=?");
 
 ps.setString(1,vehicle_number);
 
@@ -280,7 +280,7 @@ onclick="toggleCard('pollution_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT * FROM pollution_certificates WHERE vehicle_number=?");
+"SELECT * FROM pollution_certificates WHERE vehicle_no=?");
 
 ps.setString(1,vehicle_number);
 
@@ -335,7 +335,7 @@ onclick="toggleCard('insurance_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT * FROM vehicle_insurance_applications WHERE vehicle_number=?");
+"SELECT * FROM vehicle_insurance_applications WHERE vehicle_no=?");
 
 ps.setString(1,vehicle_number);
 
@@ -389,7 +389,7 @@ onclick="toggleCard('challan_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT * FROM traffic_challans WHERE vehicle_number=?");
+"SELECT * FROM traffic_challans WHERE vehicle_no=?");
 
 ps.setString(1,vehicle_number);
 
@@ -445,7 +445,7 @@ onclick="toggleCard('complaint_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT * FROM vehicle_complaints WHERE vehicle_number=?");
+"SELECT * FROM vehicle_complaints WHERE vehicle_no=?");
 
 ps.setString(1,vehicle_number);
 
@@ -456,9 +456,9 @@ while(rs.next()){
 
 <tr>
 
-<td><%=rs.getString("complaint_type")%></td>
-<td><%=rs.getString("location")%></td>
-<td><%=rs.getString("complaint_date")%></td>
+<td><%="-"%></td>
+<td><%="-"%></td>
+<td><%="-"%></td>
 <td><%=rs.getString("status")%></td>
 
 </tr>
