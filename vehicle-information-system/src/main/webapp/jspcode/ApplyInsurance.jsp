@@ -105,7 +105,7 @@ value="<%=session.getAttribute("username")%>" readonly>
 
 <select name="policy_id" class="form-control">
 
-<option>Select Policy</option>
+<option value="">Select Policy</option>
 
 <%
 
