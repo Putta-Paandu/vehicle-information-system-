@@ -150,7 +150,7 @@ body{
 
                     while(rs.next()){
                         found = true;
-                        String certId = rs.getString("certificate_no");
+                        String certId = rs.getString("id"); String certNo = rs.getString("certificate_no"); if(certNo==null) certNo="-";;
                         String vehicleNumber = rs.getString("vehicle_number");
                         String status = rs.getString("status");
                         Date expiryDate = rs.getDate("expiry_date");
@@ -167,7 +167,7 @@ body{
                         }
                 %>
                     <tr>
-                        <td><%= certId %></td>
+                        <td><%= certNo %></td>
                         <td><%= vehicleNumber %></td>
                         <td><%= "-" %></td>
                         <td><%= rs.getDate("test_date") %></td>
