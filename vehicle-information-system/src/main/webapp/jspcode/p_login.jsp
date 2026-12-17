@@ -155,7 +155,7 @@
 
                         <!-- Links -->
                         <div class="text-center mt-3 links">
-                            <a href="forgotPassword.jsp">Forgot Password?</a> 
+                            <a href="forgotPassword_p.jsp">Forgot Password?</a> 
 <!--                            |
                             <a href="#">New User?</a>-->
                         </div>
