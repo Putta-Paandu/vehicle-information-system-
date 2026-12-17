@@ -116,7 +116,7 @@ body{
 
                 <%
                     PreparedStatement ps = con.prepareStatement(
-                        "SELECT * FROM pollution_certificates ORDER BY id DESC"
+                        "SELECT * FROM pollution_requests ORDER BY id DESC"
                     );
                     ResultSet rs = ps.executeQuery();
 
@@ -128,10 +128,10 @@ body{
                 %>
 
                 <tr>
-                    <td><%= rs.getString("certificate_id") %></td>
+                    <td><%= rs.getString("certificate_no") %></td>
                     <td><%= rs.getString("vehicle_number") %></td>
-                    <td><%= rs.getString("pcb_officer_id") %></td>
-                    <td><%= rs.getDate("issue_date") %></td>
+                    <td><%= "-" %></td>
+                    <td><%= rs.getDate("test_date") %></td>
                     <td><%= rs.getDate("expiry_date") %></td>
                     <td>
                         <% if(status.equals("Pending")){ %>

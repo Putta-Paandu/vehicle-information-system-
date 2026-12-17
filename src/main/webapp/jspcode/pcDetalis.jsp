@@ -27,14 +27,14 @@
 
         // Check if there is already a pending renewal request
         PreparedStatement checkReq = con.prepareStatement(
-            "SELECT * FROM pollution_certificates WHERE certificate_id=? AND status='Pending'"
+            "SELECT * FROM pollution_requests WHERE id=? AND status='Pending'"
         );
         checkReq.setInt(1, certId);
         ResultSet rsCheck = checkReq.executeQuery();
 
         if(!rsCheck.next()){
             PreparedStatement insertReq = con.prepareStatement(
-                "INSERT INTO pollution_certificates(certificate_id, request_date, status) VALUES(?, CURDATE(), 'Pending')"
+                "UPDATE pollution_requests SET status='Pending' WHERE id=?"
             );
             insertReq.setInt(1, certId);
             insertReq.executeUpdate();
@@ -142,7 +142,7 @@ body{
                 <tbody>
                 <%
                     PreparedStatement ps = con.prepareStatement(
-                        "SELECT * from pollution_certificates ORDER BY id DESC"
+                        "SELECT * from pollution_requests ORDER BY id DESC"
                     );
                     ResultSet rs = ps.executeQuery();
 
@@ -150,7 +150,7 @@ body{
 
                     while(rs.next()){
                         found = true;
-                        String certId = rs.getString("certificate_id");
+                        String certId = rs.getString("certificate_no");
                         String vehicleNumber = rs.getString("vehicle_number");
                         String status = rs.getString("status");
                         Date expiryDate = rs.getDate("expiry_date");
@@ -169,8 +169,8 @@ body{
                     <tr>
                         <td><%= certId %></td>
                         <td><%= vehicleNumber %></td>
-                        <td><%= rs.getString("pcb_officer_id") %></td>
-                        <td><%= rs.getDate("issue_date") %></td>
+                        <td><%= "-" %></td>
+                        <td><%= rs.getDate("test_date") %></td>
                         <td><%= expiryDate %></td>
                         <td>
                             <% if(status.equals("Pending")){ %>
