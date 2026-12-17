@@ -23,7 +23,7 @@
 <% if(!message.equals("")) { %><div class="alert alert-info text-center"><%= message %></div><% } %>
 <form method="post">
 <div class="mb-3"><label class="form-label">Select Vehicle</label><select name="vehicle_id" class="form-select" required><option value="">Select Vehicle</option>
-<% try { PreparedStatement ps2 = con.prepareStatement("SELECT vehicle_number, vehicle_type FROM vehicles WHERE owner_id=? AND vehicle_number IS NOT NULL"); ps2.setString(1, username); ResultSet rs2 = ps2.executeQuery(); while(rs2.next()){ %>
+<% try { PreparedStatement ps2 = con.prepareStatement("SELECT vehicle_number, vehicle_type FROM vehicles WHERE vehicle_number IS NOT NULL");  ResultSet rs2 = ps2.executeQuery(); while(rs2.next()){ %>
 <option value="<%= rs2.getString("vehicle_number") %>"><%= rs2.getString("vehicle_number") %> - <%= rs2.getString("vehicle_type") %></option>
 <% } } catch(Exception e){} %>
 </select></div>
