@@ -444,7 +444,7 @@ onclick="toggleCard('complaint_card',this.querySelector('.toggle-icon'))">
 <%
 
 ps=con.prepareStatement(
-"SELECT * FROM vehicle_complaints WHERE vehicle_number=?");
+"SELECT * FROM vehicle_complaints WHERE vehicle_no=?");
 
 ps.setString(1,vehicle_number);
 
@@ -455,9 +455,7 @@ while(rs.next()){
 
 <tr>
 
-<td><%="-"%></td>
-<td><%="-"%></td>
-<td><%="-"%></td>
+<td><%=rs.getString("message")%></td><td><%="-"%></td><td><%="-"%></td>
 <td><%=rs.getString("status")%></td>
 
 </tr>

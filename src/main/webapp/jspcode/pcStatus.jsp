@@ -14,7 +14,7 @@
 
     // Get logged-in user ID
     PreparedStatement psUser = con.prepareStatement(
-        "SELECT uid FROM users WHERE uid=?"
+        "SELECT uid FROM users WHERE username=?"
     );
     psUser.setString(1, username);
     ResultSet rsUser = psUser.executeQuery();
@@ -116,7 +116,7 @@ body{
 
                 <%
                     PreparedStatement ps = con.prepareStatement(
-                        "SELECT *from pollution_certificates ORDER BY id DESC"
+                        "SELECT * FROM pollution_certificates ORDER BY id DESC"
                     );
                     ResultSet rs = ps.executeQuery();
 
