@@ -26,7 +26,7 @@ if(request.getParameter("apply")!=null){
 <% } %>
 <h2>Apply for Pollution Certificate</h2>
 <form method="post">
-Select Vehicle: <select name="vehicle_number" required><option value="">-- Select Your Vehicle --</option><% ResultSet vrs = con.createStatement().executeQuery("SELECT vehicle_number, vehicle_type FROM vehicles WHERE vehicle_number IS NOT NULL AND vehicle_number != '"); while(vrs.next()){ %><option value="<%=vrs.getString("vehicle_number")%>"><%=vrs.getString("vehicle_number")%> - <%=vrs.getString("vehicle_type")%></option><% } %></select><br><br>
+Select Vehicle: <select name="vehicle_number" required><option value="">-- Select Your Vehicle --</option><% ResultSet vrs = con.createStatement().executeQuery("SELECT vehicle_number, vehicle_type FROM vehicles WHERE vehicle_number IS NOT NULL AND vehicle_number != ''"); while(vrs.next()){ %><option value="<%=vrs.getString("vehicle_number")%>"><%=vrs.getString("vehicle_number")%> - <%=vrs.getString("vehicle_type")%></option><% } %></select><br><br>
 Owner Name: <input type="text" name="owner_name" required><br><br>
 Vehicle Type: <select name="vehicle_type" required><option>Bike</option><option>Car</option><option>Auto</option><option>Truck</option><option>Bus</option><option>Others</option></select><br><br>
 Fuel Type: <select name="fuel_type"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select><br><br>
